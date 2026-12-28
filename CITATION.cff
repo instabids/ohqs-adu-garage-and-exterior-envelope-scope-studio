@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this OHQS v1.14.0 ADU, Garage Conversion, Metal Roof & Drainage Scope Studio, please cite it as below."
+type: software
+title: "OHQS ADU, Garage Conversion, Metal Roof & Drainage Scope Studio"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/instabids/ohqs-adu-garage-and-exterior-envelope-scope-studio"
+url: "https://instabids.github.io/ohqs-adu-garage-and-exterior-envelope-scope-studio/"
+authors:
+  - name: "InstaBids Labs, Inc."
+    website: "https://instabids.ai"
+abstract: >-
+  Zero-dependency, zero-cookie, zero-fetch client-side ADU, Garage Conversion, Metal Roof,
+  Spray Foam & French Drain Adaptive Scope Studio powered by Open Home Quote Standard
+  (OHQS v1.14.0) with 83 published adaptive packs, 81 live 5-module trade packs, and 77
+  flagship municipal .gov permit overlays across 45 U.S. states + DC (63 cities).
