@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-adu-garage-and-exterior-envelope-scope-studio bundled OHQS v1.14.0 data (83/81/77), widened §3.5 safety, DOM safety, and link hygiene."""
+"""Validate ohqs-adu-garage-and-exterior-envelope-scope-studio bundled OHQS v1.15.0 data (87/85/77), widened §3.5 safety, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
 EXCLUDED_STATES = {"UT", "NJ", "CT", "RI", "ID"}
-EXCLUDED_PACKS = {
+WAVE23_PACKS = {
     "retaining_wall.installation",
     "sprinkler_system.installation",
     "sprinkler_system.repair",
@@ -60,18 +60,18 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert bundle["ohqs_version"] == "1.14.0"
-    assert len(trades) == 83, f"Expected 83 published trades, got {len(trades)}"
+    assert bundle["ohqs_version"] == "1.15.0"
+    assert len(trades) == 87, f"Expected 87 published trades, got {len(trades)}"
     trade_ids = {t["pack_id"] for t in trades}
     assert REQUIRED_WAVE21_22_PACKS.issubset(trade_ids), f"Missing Wave 21-22 packs: {REQUIRED_WAVE21_22_PACKS - trade_ids}"
-    assert not (trade_ids & EXCLUDED_PACKS), f"Excluded staged pack leaked: {trade_ids & EXCLUDED_PACKS}"
+    assert WAVE23_PACKS.issubset(trade_ids), f"Missing published Wave 23 packs: {WAVE23_PACKS - trade_ids}"
 
     for t in trades:
         assert t["complexity_tier"] in {"light", "standard", "heavy"}
         assert t["permit_relevance"] in {"none", "conditional", "typical"}
 
     five_mod = [t for t in trades if t["has_five_module"]]
-    assert len(five_mod) == 81, f"Expected 81 5-module packs, got {len(five_mod)}"
+    assert len(five_mod) == 85, f"Expected 85 5-module packs, got {len(five_mod)}"
     for t in five_mod:
         assert len(t["scope_items"]) > 0 and len(t["exclusions"]) > 0
 
@@ -125,7 +125,7 @@ def main() -> None:
     print(
         f"ADU_ENVELOPE_STUDIO_OK trades={len(trades)} five_module={len(five_mod)} "
         f"overlays={len(overlays)} jurisdictions={len(states)} cities={len(cities)} "
-        f"wave21_22=8/8 staged_excluded=4/4 zero_fetch=true zero_innerHTML=true"
+        f"wave21_22=8/8 wave23=4/4 zero_fetch=true zero_innerHTML=true"
     )
 
 
